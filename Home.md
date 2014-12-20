@@ -15,7 +15,7 @@ The build environment should be Visual Studio 2010 or later. After downloading a
 The include and library paths of the libraries should be correctly set at the project. Be careful of how the binaries of the libraries are built. If you need to construct x64 build environment, you need to prepare the binaries of them compiled as x64 ones. Also you should note that the Visual Studio version used for the compilation of the libraries. If you use the binaries built on different version of Visual Studio, you should prepare their corresponding runtime libraries for both Debug and Release.  
 To use aws effectively, you should construct UNIX like system on your Windows system by installing cygwin.
 * [Cygwin](https://www.cygwin.com/)  
-### Linux
-### Petalinux (cope with Xilinx tools)
 
+### Linux  
+### Petalinux (cope with Xilinx tools)  
 ## Samples
