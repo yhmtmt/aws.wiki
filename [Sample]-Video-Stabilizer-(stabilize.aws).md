@@ -8,4 +8,7 @@ This document introduces how the video stabilizer can be instantiated in aws. Th
 This image stabilizer is the same as which used in the video [http://youtu.be/Mtr8ON90Afc](http://youtu.be/Mtr8ON90Afc). 
 
 # Filter Graph Setup
+![filters](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/tbl_filters.png)
+![channels](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/tbl_channels.png)
+![filter graph](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/fig_filter_graph.png)
 
