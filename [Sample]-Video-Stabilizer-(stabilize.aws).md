@@ -8,7 +8,23 @@ This document introduces how the video stabilizer can be instantiated in aws. Th
 This image stabilizer is the same as which used in the video [http://youtu.be/Mtr8ON90Afc](http://youtu.be/Mtr8ON90Afc). 
 
 # Filter Graph Setup
-![filters](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/tbl_filters.png)
+![filter graph](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/fig_filter_graph.png)  
+
+In the script, a filter graph is constructed as the figure above. To construct the graph, first the script instantiates channels which connect between filters. The filter graph contains five channels listed in the table below.
 ![channels](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/tbl_channels.png)
-![filter graph](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/fig_filter_graph.png)
+The left most column shows the instance name, and the center and right column show the name of channels registered in the factory and the corresponding C++ class name. Because this filter graph only processes images, all of the channels used here are the image channel which actually encapsulates OpenCV's Mat object. The channel is not only transferring data, but also provides schemes of the mutual exclusion and the data synchronization. There are two channel classes handling image; one is "imgr" and another is "imgc". "imgr" transfers its reference to the destination, and "imgc" transfers its clone. You need to be careful and use "imgc" if you transfer image data to multiple destination. Anyway, in this sample, we do not have any multi-funout channels, all the image channels are instantiated as "imgr".  
+
+After instantiating channels, filters below are instantiated.  
+![filters](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/tbl_filters.png)  
+There are four filters; the instance names, the filter names registered in factory, and the corresponding C++ class names are listed in the table. The rolls of the filters are:
+* video  
+The filter plays an video file specified as the parameter, and outputs a color image in a cycle.
+* fgry  
+The filter converts an input color image to a grayscale image, and outputs both the grayscale image and the original color image in a cycle. 
+* fstab
+The filter is the key of the filter graph that removes the image's translations and rotations. The filter takes the grayscale and color images and outputs their stabilized grayscale and color images. For motion calculation, only the grayscale image is used, the input color image is just for the transformation. Note that the input two images should be taken at the same time. In this example, "fgry" provides the input images with same time stamp. The script configures a ROI for tracking frame motion and the coefficient determining the amount of canceling motions in each parameter directions.
+* win  
+The filter shows the image transferred from the input channel to the Window. Actually, "dswin" draws the images to the Direct3D surface. So you can modify the appearance by using rich 3D rendering APIs if you create new filter inheriting the filter and override the method. The script configures the window size, though the size is changed to fit the images in the input.
+
+
 
