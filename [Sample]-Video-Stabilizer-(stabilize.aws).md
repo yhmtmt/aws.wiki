@@ -26,12 +26,11 @@ After instantiating channels, filters below are instantiated.
 ![filters](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/tbl_filters.png)  
 There are four filters; the instance names, the filter names registered in factory, and the corresponding C++ class names are listed in the table. 
 ### video  
-The filter plays an video file specified as the parameter, and outputs a color image in a cycle.  Related code in the script is below.  
-
+The filter plays an video file specified as the parameter, and outputs a color image in a cycle. Because the aws need to be specify absolute time the filter graph is running, you need to specify the time epoch of the video file  specified. Related code in the script is below.  
     
     if filter vfile video -i -o clr; then
-        fset video file $1
-        fset video abs_time "[Sun Jan 11 15:00:00.000 2015]" 
+        fset video file $1 # configuring video file with the first argument of the script
+        fset video abs_time "[Sun Jan 11 15:00:00.000 2015]" # configuring time epoch
     else
         echo "Failed to instantiate video"
         exit 1
@@ -43,6 +42,5 @@ The filter converts an input color image to a grayscale image, and outputs both 
 The filter is the key of the filter graph that removes the image's translations and rotations. The filter takes the grayscale and color images and outputs their stabilized grayscale and color images. For motion calculation, only the grayscale image is used, the input color image is just for the transformation. Note that the input two images should be taken at the same time. In this example, "fgry" provides the input images with same time stamp. The script configures a ROI for tracking frame motion and the coefficient determining the amount of canceling motions in each parameter directions.
 ### win  
 The filter shows the image transferred from the input channel to the Window. Actually, "dswin" draws the images to the Direct3D surface. So you can modify the appearance by using rich 3D rendering APIs if you create new filter inheriting the filter and override the method. The script configures the window size, though the size is changed to fit the images in the input.
-
 
 
