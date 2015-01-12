@@ -10,14 +10,15 @@ This image stabilizer is the same as which used in the video [http://youtu.be/Mt
 # Filter Graph Setup
 ![filter graph](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/fig_filter_graph.png)  
 
-In the script, a filter graph is constructed as the figure above. To construct the graph, first the script instantiates channels which connect between filters. The 5 lines in the script below do the task.
+In the script, a filter graph is constructed as the figure above. To construct the graph, first the script instantiates channels which connect between filters. The 5 lines in the script below do the task.  
 
+  
   channel imgr clr #original color image
   channel imgr clr_d #original color image 
   channel imgr gry #original grayscale image
   channel imgr clrs #stabilized color image
   channel imgr grys #stabilized grayscale image
-
+  
 The filter graph contains five channels listed in the table below.
 ![channels](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/tbl_channels.png)
 The left most column shows the instance name, and the center and right column show the name of channels registered in the factory and the corresponding C++ class name. Because this filter graph only processes images, all of the channels used here are the image channel which actually encapsulates OpenCV's Mat object. The channel is not only transferring data, but also provides schemes of the mutual exclusion and the data synchronization. There are two channel classes handling image; one is "imgr" and another is "imgc". "imgr" transfers its reference to the destination, and "imgc" transfers its clone. You need to be careful and use "imgc" if you transfer image data to multiple destination. Anyway, in this sample, we do not have any multi-funout channels, all the image channels are instantiated as "imgr".  
