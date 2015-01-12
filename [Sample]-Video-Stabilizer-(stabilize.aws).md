@@ -26,7 +26,7 @@ After instantiating channels, filters below are instantiated.
 ![filters](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/tbl_filters.png)  
 There are four filters; the instance names, the filter names registered in factory, and the corresponding C++ class names are listed in the table. 
 * video  
-The filter plays an video file specified as the parameter, and outputs a color image in a cycle.  Related code in the script is below.
+The filter plays an video file specified as the parameter, and outputs a color image in a cycle.  Related code in the script is below.  
 
     if filter vfile video -i -o clr; then
         fset video file $1
@@ -35,7 +35,6 @@ The filter plays an video file specified as the parameter, and outputs a color i
         echo "Failed to instantiate video"
         exit 1
     fi
-
 
 * fgry  
 The filter converts an input color image to a grayscale image, and outputs both the grayscale image and the original color image in a cycle. 
