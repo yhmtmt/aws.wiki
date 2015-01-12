@@ -37,10 +37,36 @@ The filter plays an video file specified as the parameter, and outputs a color i
     fi
 
 ### fgry  
-The filter converts an input color image to a grayscale image, and outputs both the grayscale image and the original color image in a cycle. 
+The filter converts an input color image to a grayscale image, and outputs both the grayscale image and the original color image in a cycle.   
+
+    if ! filter gry fgry -i clr -o gry clr_d; then
+        echo "Failed to instantiate filter fgry"
+        exit 1
+    fi
+
 ### fstab  
 The filter is the key of the filter graph that removes the image's translations and rotations. The filter takes the grayscale and color images and outputs their stabilized grayscale and color images. For motion calculation, only the grayscale image is used, the input color image is just for the transformation. Note that the input two images should be taken at the same time. In this example, "fgry" provides the input images with same time stamp. The script configures a ROI for tracking frame motion and the coefficient determining the amount of canceling motions in each parameter directions.
+
+    if filter stab fstb -i gry clr_d -o grys clrs; then
+    # setting ROI for the stabilizer
+        fset fstb rx 448 ry 310 rw 1024 rh 64
+    # setting pyramid level for the stabilizer
+        fset fstb plv 2
+    # alpha0: rotation angle control rate, alpha2: x translation cotnrol rate    
+    # alpha5: y translation control rate, beta: total control rate (affect on all parameters)
+        fset fstb alpha0 0.001 alpha2 0.9 alpha5 0.001 beta 0.00001 # setting control parameters
+        fset fstb bdisp yes #display stabilizer infromation
+    else
+        echo "Failed to instantiate filter fstb"
+        exit 1
+    fi
+
 ### win  
 The filter shows the image transferred from the input channel to the Window. Actually, "dswin" draws the images to the Direct3D surface. So you can modify the appearance by using rich 3D rendering APIs if you create new filter inheriting the filter and override the method. The script configures the window size, though the size is changed to fit the images in the input.
 
-
+    if filter dswin win -i clrs -o; then 
+        fset win Hwin 1920 Vwin 1080 Hfull 1920 Vfull 1080
+    else 
+        echo "Failed to instantiate filter win"
+        exit 1
+    fi
