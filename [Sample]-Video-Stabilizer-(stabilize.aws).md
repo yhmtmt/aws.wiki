@@ -10,13 +10,13 @@ This image stabilizer is the same as which used in the video [http://youtu.be/Mt
 # Filter Graph Setup
 ![filter graph](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/fig_filter_graph.png)  
 
-In the script, a filter graph is constructed as the figure above. To construct the graph, first the script instantiates channels which connect between filters. The 5 lines in the script below do the task.  
+In the script, a filter graph is constructed as the figure above. To construct the graph, first the script instantiates channels which connect between filters. The five lines in the script below do the task.  
 
-    channel imgr clr #original color image
-    channel imgr clr_d #original color image 
-    channel imgr gry #original grayscale image
-    channel imgr clrs #stabilized color image
-    channel imgr grys #stabilized grayscale image
+    channel imgr clr    #original color image
+    channel imgr clr_d  #original color image 
+    channel imgr gry    #original grayscale image
+    channel imgr clrs   #stabilized color image
+    channel imgr grys   #stabilized grayscale image
   
 The filter graph contains five channels listed in the table below.
 ![channels](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/tbl_channels.png)
@@ -24,9 +24,21 @@ The left most column shows the instance name, and the center and right column sh
 
 After instantiating channels, filters below are instantiated.  
 ![filters](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/tbl_filters.png)  
-There are four filters; the instance names, the filter names registered in factory, and the corresponding C++ class names are listed in the table. The rolls of the filters are:
+There are four filters; the instance names, the filter names registered in factory, and the corresponding C++ class names are listed in the table. 
 * video  
-The filter plays an video file specified as the parameter, and outputs a color image in a cycle.
+The filter plays an video file specified as the parameter, and outputs a color image in a cycle.  Related code in the script is below.
+
+    #Instantiate filter "vfile"
+    if filter vfile video -i -o clr; then
+        fset video file $1
+    # The time epoch of the video file should be defined. aws uses absolute time to seek the frame. 
+        fset video abs_time "[Sun Jan 11 15:00:00.000 2015]" 
+    else
+        echo "Failed to instantiate video"
+        exit 1
+    fi
+
+
 * fgry  
 The filter converts an input color image to a grayscale image, and outputs both the grayscale image and the original color image in a cycle. 
 * fstab  
