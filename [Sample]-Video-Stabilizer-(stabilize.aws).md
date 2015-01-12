@@ -5,8 +5,11 @@ This document introduces how the video stabilizer can be instantiated in aws. Th
 * Executable remote commands built on the Unix like system (assuming Linux or Cygwin).  
 * A correct `.aws` file at a directory executing `stabilize.aws` in the Unix like system.
 
-This image stabilizer is the same as which used in the video [http://youtu.be/Mtr8ON90Afc](http://youtu.be/Mtr8ON90Afc). 
+This image stabilizer is the same as which used in the video [http://youtu.be/Mtr8ON90Afc](http://youtu.be/Mtr8ON90Afc). To run the sample, 
 
+1. Run aws
+2. Run script with an argument the path to the video file.
+ 
 # Filter Graph Setup
 ![filter graph](http://www2.kaiyodai.ac.jp/~matumoto/stabilizer_wiki/fig_filter_graph.png)  
 
